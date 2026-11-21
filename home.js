@@ -745,16 +745,11 @@
   scene.add(dogPulse);
 
   /* ------------------------------------------------------------------ */
-  /* Real robot models: Unitree H1, Unitree Go2, Universal Robots UR10e  */
+  /* Real robot models: Unitree Go2, Universal Robots UR10e             */
   /* ------------------------------------------------------------------ */
   // Converted from MuJoCo Menagerie (see assets/robots/README.txt). They load after the first frame;
   // the procedural rigs above keep driving the motion and stand in until the models arrive.
-  const noAOExtra = [];
   const RM = {
-    h1: {
-      black: mat(0x2a2e35, { roughness: 0.42, metalness: 0.45, envMapIntensity: 0.9 }),
-      white: mat(0xf2f3f5, { roughness: 0.35 })
-    },
     go2: {
       black: mat(0x17191d, { roughness: 0.5, metalness: 0.2 }),
       white: M.robot,
@@ -817,25 +812,8 @@
   // hide a procedural stand-in, keeping its groups (they still carry position, rotation and visibility)
   const hideRig = (g, keep = []) => g.traverse(o => (o.isMesh || o.isLine) && !keep.includes(o) && (o.visible = false));
 
-  const real = { h1: null, ghosts: [], go2: null, ur: [] };
+  const real = { go2: null, ur: [] };
   setTimeout(() => {
-    loadRobot("h1")
-      .then(spec => {
-        real.h1 = buildRobot(spec, n => RM.h1[n] || RM.h1.black);
-        hideRig(humanoid.g, [humanoid.crate]);
-        humanoid.g.add(real.h1.root);
-        // H1 is taller than the stand-in: carry the tote at its hands
-        humanoid.crate.position.set(0, 1.12, 0.46);
-        ghosts.forEach(h => {
-          const r = buildRobot(spec, () => ghostMat, false);
-          r.root.traverse(o => o.isMesh && noAOExtra.push(o));
-          hideRig(h.g, [h.crate]);
-          h.g.add(r.root);
-          h.crate.position.set(0, 1.12, 0.46);
-          real.ghosts.push(r);
-        });
-      })
-      .catch(() => {});
     loadRobot("go2")
       .then(spec => {
         real.go2 = buildRobot(spec, n => RM.go2[n] || RM.go2.gray);
@@ -876,26 +854,6 @@
   }, 0);
 
   // copy the procedural rigs' poses onto the real joints
-  const legDrop = (h, k) => 0.8 - 0.4 * Math.cos(h) - 0.4 * Math.cos(h + k);
-  function syncH1(r, h) {
-    if (!r) return;
-    const side = ["right", "left"];
-    let drop = Infinity;
-    h.legs.forEach((l, i) => {
-      const hp = l.hip.rotation.x - 0.1;
-      const kn = l.knee.rotation.x + 0.22;
-      r.set(`${side[i]}_hip_pitch`, hp);
-      r.set(`${side[i]}_knee`, kn);
-      r.set(`${side[i]}_ankle`, Math.max(-0.87, Math.min(0.52, -(hp + kn))));
-      drop = Math.min(drop, legDrop(hp, kn));
-    });
-    h.arms.forEach((a, i) => {
-      r.set(`${side[i]}_shoulder_pitch`, a.sh.rotation.x);
-      r.set(`${side[i]}_shoulder_roll`, (i ? 1 : -1) * 0.12);
-      r.set(`${side[i]}_elbow`, 1.1 + a.el.rotation.x * 1.2);
-    });
-    r.bodies[0].g.position.z = 1.06 + (h.hips.position.y - 0.96) - drop;
-  }
   function syncGo2(r, d, t) {
     if (!r) return;
     ["FR", "FL", "RR", "RL"].forEach((n, i) => {
@@ -1120,11 +1078,10 @@
     });
     const baseOverride = ssao.renderOverride.bind(ssao);
     ssao.renderOverride = (...args) => {
-      const all = noAOExtra.length ? noAO.concat(noAOExtra) : noAO;
-      const vis = all.map(o => o.visible);
-      all.forEach(o => (o.visible = false));
+      const vis = noAO.map(o => o.visible);
+      noAO.forEach(o => (o.visible = false));
       baseOverride(...args);
-      all.forEach((o, i) => (o.visible = vis[i]));
+      noAO.forEach((o, i) => (o.visible = vis[i]));
     };
     // plain render used while AO is off (scan chapter)
     var basePass = new THREE.RenderPass(scene, camera);
@@ -1371,15 +1328,8 @@
     valveRing.scale.setScalar(1 + Math.sin(t * 5) * 0.12);
 
     // humanoid + ghosts
-    if (humanoid.g.visible) {
-      humanoidTask(humanoid, t);
-      syncH1(real.h1, humanoid);
-    }
-    ghosts.forEach((h, i) => {
-      if (!h.g.visible) return;
-      humanoidTask(h, t + h.off.t * 9, h.off.dx, h.off.dz);
-      syncH1(real.ghosts[i], h);
-    });
+    if (humanoid.g.visible) humanoidTask(humanoid, t);
+    ghosts.forEach(h => h.g.visible && humanoidTask(h, t + h.off.t * 9, h.off.dx, h.off.dz));
 
     // robot dog
     const du = (t * 0.012) % 1;
