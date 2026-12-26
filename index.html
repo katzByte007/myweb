@@ -3,31 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pixecore — Physical AI for self-running industry</title>
+    <title>Pixecore — Industrial AI for working plants</title>
     <meta
       name="description"
-      content="Pixecore fuses a live 3D digital twin of your plant floor with every camera and machine signal — then trains humanoids and robot dogs on it, until the floor runs itself."
+      content="Pixecore is an industrial AI company. We build vision AI, live 3D, remote support and guided work for manufacturing, energy, marine, logistics and heavy industry."
     />
+    <meta property="og:title" content="Pixecore — Industrial AI for working plants" />
+    <meta property="og:description" content="Vision AI, live 3D, remote support and guided work, built around the plant you already run." />
+    <meta property="og:image" content="https://www.pixecoreai.com/assets/product/share.jpg" />
+    <meta name="robots" content="index, follow, noimageindex, noarchive" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="home.css?v=8" />
+    <link rel="stylesheet" href="home.css?v=18" />
   </head>
   <body>
     <div class="loader" id="loader">
       <div class="loader-inner">
-        <span class="loader-label">Reconstructing plant floor</span>
+        <span class="loader-label">Loading</span>
         <span class="loader-bar"><i id="loaderBar"></i></span>
       </div>
     </div>
 
     <header class="nav dark solid" id="nav">
-      <a href="#top" class="nav-logo" aria-label="Pixecore"><span class="logo-mark" aria-hidden="true"></span></a>
+      <a href="#top" class="nav-logo" aria-label="Pixecore"><img src="assets/logo-horizontal-white.png" alt="Pixecore" width="1111" height="140" /></a>
       <nav class="nav-links" id="navLinks">
-        <a href="#story">Platform</a>
+        <a href="#story" data-go="1">About us</a>
+        <a href="#story" data-go="2">Solutions</a>
         <a href="#products">Products</a>
         <a href="#stack">Stack</a>
         <a href="#roadmap">Roadmap</a>
@@ -41,161 +47,94 @@
     <section class="story" id="story">
       <span id="top"></span>
       <div class="stage">
-        <canvas id="scene"></canvas>
-        <div class="tags" id="tags"></div>
+        <div class="scenes" id="scenes" aria-hidden="true">
+          <div class="scene hero-slides on" id="heroSlides">
+            <svg class="on" viewBox="0 0 900 600" preserveAspectRatio="xMaxYMid slice"><image href="https://images.unsplash.com/photo-1647427060118-4911c9821b82?w=2000&amp;q=78&amp;auto=format&amp;fit=crop" width="900" height="600" /></svg>
+            <svg viewBox="0 0 900 600" preserveAspectRatio="xMaxYMid slice"><image data-href="https://images.unsplash.com/photo-1513257805917-a0da1146eb15?w=2000&amp;q=78&amp;auto=format&amp;fit=crop" width="900" height="600" /></svg>
+            <svg viewBox="0 0 900 600" preserveAspectRatio="xMaxYMid slice"><image data-href="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=2000&amp;q=78&amp;auto=format&amp;fit=crop" width="900" height="600" /></svg>
+            <svg viewBox="0 0 900 572" preserveAspectRatio="xMaxYMid slice"><image data-href="https://images.unsplash.com/photo-1652837135894-cd1d7f74588a?w=2000&amp;q=78&amp;auto=format&amp;fit=crop" width="900" height="572" /></svg>
+          </div>
+          <img class="scene" style="object-position: 60% 30%" src="https://images.unsplash.com/photo-1614213951697-a45781262acf?w=2000&amp;q=78&amp;auto=format&amp;fit=crop" alt="" decoding="async" />
+          <div class="scene studio">
+            <figure class="trio" id="trio">
+              <div class="panel"><img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=1200&amp;q=78&amp;auto=format&amp;fit=crop" alt="" decoding="async" /><span><b>Vision AI</b>Warehousing</span></div>
+              <div class="panel"><img src="https://images.unsplash.com/photo-1759272548449-7b689a81c8fb?w=1200&amp;q=78&amp;auto=format&amp;fit=crop" alt="" decoding="async" /><span><b>Remote expert</b>Ports and marine</span></div>
+              <div class="panel"><img src="https://images.unsplash.com/photo-1513257805917-a0da1146eb15?w=1200&amp;q=78&amp;auto=format&amp;fit=crop" alt="" decoding="async" /><span><b>Live 3D plant</b>Process and energy</span></div>
+              <div class="panel"><img src="https://images.unsplash.com/photo-1669101602104-bfa264a17cce?w=1200&amp;q=78&amp;auto=format&amp;fit=crop" alt="" decoding="async" /><span><b>Guided work</b>Manufacturing</span></div>
+              <figcaption>Illustrative photos</figcaption>
+            </figure>
+          </div>
+          <img class="scene" style="object-position: 80% 50%" src="https://images.unsplash.com/photo-1717386255767-52643970d483?w=2000&amp;q=78&amp;auto=format&amp;fit=crop" alt="" decoding="async" loading="lazy" />
+        </div>
         <div class="vignette"></div>
 
         <!-- Chapter 0 · Hero -->
         <div class="chap hero" data-c="0">
-          <span class="pill"><i class="pill-dot"></i>Physical AI · Industrial autonomy</span>
-          <h1>Factories that<br /><em>run themselves.</em></h1>
+          <span class="pill"><i class="pill-dot"></i><span>Industrial AI for <b id="heroInd">manufacturing</b></span></span>
+          <h1>We help plants<br /><em>see, think and act.</em></h1>
           <p class="hero-sub">
-            Pixecore fuses a live 3D twin of your plant floor with every camera and every machine signal. Then it
-            trains the robots that will work there.
+            Pixecore is an industrial AI company. We work with the people who run plants, find what holds them back, and
+            build the tools that fix it.
           </p>
         </div>
         <a href="#contact" class="hero-card chap" data-c="0">
           <span class="hero-card-icon">
-            <svg viewBox="0 0 72 72" aria-hidden="true">
-              <path d="M36 14 L58 26 L58 48 L36 60 L14 48 L14 26 Z" fill="none" stroke="#fff" stroke-opacity=".35" />
-              <path d="M36 14 L58 26 L36 38 L14 26 Z" fill="#fff" fill-opacity=".9" />
-              <path d="M36 38 L36 60 M14 26 L36 38 L58 26" stroke="#fff" stroke-opacity=".5" fill="none" />
-              <circle cx="36" cy="38" r="5" fill="#ff4f1a"><animate attributeName="r" values="4;7;4" dur="1.8s" repeatCount="indefinite" /></circle>
-            </svg>
+            <img src="assets/product/photo-link.webp" alt="" />
           </span>
           <span class="hero-card-text">
-            <b>Now piloting <i>↗</i></b>
-            EYE vision command &amp; LINK remote assist on live floors.
+            <b>Start with one problem <i>↗</i></b>
+            Tell us what slows your plant down.
           </span>
         </a>
-        <div class="scroll-hint chap" data-c="0"><span></span>Scroll to walk the floor</div>
+        <div class="scroll-hint chap" data-c="0"><span></span>Scroll to meet us</div>
 
         <!-- Chapter cards -->
         <article class="chap card" data-c="1">
-          <p class="chap-idx"><b>01</b> TWIN · Capture</p>
-          <h2>First, we rebuild <em>the actual room.</em></h2>
+          <p class="chap-idx"><b>01</b> Who we are</p>
+          <h2>Engineers first. <em>AI second.</em></h2>
           <p>
-            Not a CAD drawing. We scan your plant floor, engine room or hall and reconstruct it as an exact 3D
-            digital twin: every machine, pipe, rack and aisle, at true scale.
+            Pixecore started on real factory floors, not in a lab. We know what a stopped line costs, and that a tool
+            only counts if the night shift actually uses it.
           </p>
-          <ul class="chips"><li>LiDAR + photogrammetry</li><li>As-built, not as-designed</li><li>cm-level geometry</li></ul>
+          <ul class="chips"><li>Bottling</li><li>Automotive safety</li><li>Electrical connectors</li><li>Steel</li><li>Tunnels</li></ul>
+          <p class="chips-note">Industries our founding engineer has built for, including earlier roles.</p>
         </article>
 
+        <div class="chap feed" data-c="1">
+          <div class="feed-head">How we work</div>
+          <div class="msg"><b>Listen</b>We start on your floor, with the people who live with the problem.</div>
+          <div class="msg"><b>Build around you</b>Your cameras, controls and drawings stay in place.</div>
+          <div class="msg"><b>Prove it</b>One area first, measured before and after.</div>
+          <div class="msg ok"><b>Then scale</b>Only what has earned its place goes further.</div>
+        </div>
+
         <article class="chap card" data-c="2">
-          <p class="chap-idx"><b>02</b> TWIN · Fuse</p>
-          <h2>Every machine <em>speaks</em> in place.</h2>
-          <p>
-            PLC, SCADA and IoT signals land on the exact 3D asset they belong to. Spindle load on the CNC, pressure on
-            the tank, kilowatts on the generator, all live.
-          </p>
-          <ul class="chips"><li>OPC-UA · MQTT · Modbus</li><li>Historian sync</li><li>Live state on the asset</li></ul>
+          <p class="chap-idx"><b>02</b> What we do</p>
+          <h2>One team. <em>A family of solutions.</em></h2>
+          <p>Use one on its own or bring them together. Each fits the way your plant already works.</p>
+          <ol class="beats" id="beats">
+            <li><b>See</b>Vision AI on the cameras you own.</li>
+            <li><b>Reach</b>Your experts at any site, from any desk.</li>
+            <li><b>Know</b>Your plant in live 3D, readings in place.</li>
+            <li><b>Act</b>Guided work, done in the right order.</li>
+          </ol>
         </article>
 
         <article class="chap card" data-c="3">
-          <p class="chap-idx"><b>03</b> TWIN · Calibrate</p>
-          <h2>Cameras locked <em>to the geometry.</em></h2>
+          <p class="chap-idx"><b>03</b> Your plant next</p>
+          <h2>Bring the problem. <em>We'll find the fit.</em></h2>
           <p>
-            Each CCTV feed is calibrated into the twin, so a pixel becomes a position. A person seen on camera 4 is a
-            dot on the floor plan, tracked across every lens as one identity.
+            Not sure which solution you need? You don't have to be. Show us where time, safety or know-how is being lost,
+            and we'll tell you honestly whether we can help.
           </p>
-          <ul class="chips"><li>Multi-camera tracking</li><li>One identity, every lens</li><li>Pixel → floor coordinate</li></ul>
-        </article>
-
-        <article class="chap card" data-c="4">
-          <p class="chap-idx"><b>04</b> EYE · Live today</p>
-          <h2>The plant gets <em>eyes</em> and a voice.</h2>
-          <p>
-            AI agents watch every camera at once, understand what they see in 3D context and talk to the right people.
-            They raise the alert, slow the machine and stay on it until it's fixed.
-          </p>
-          <ul class="chips"><li>Agent-to-agent comms</li><li>Context, not motion alarms</li><li>Closed-loop actions</li></ul>
-        </article>
-        <div class="chap feed" data-c="4">
-          <div class="feed-head"><i></i>EYE agents · live channel</div>
-          <div class="msg m1"><b>Vision·Safety</b>P-07 entered R2 envelope while the arm was moving.</div>
-          <div class="msg m2"><b>Ops·Agent</b>R2 slowed to 10%. Torque anomaly +38% on joint 3 as well.</div>
-          <div class="msg m3"><b>Maint·Agent</b>Work order WO-2291 opened. Paging shift lead.</div>
-          <div class="msg m4 ok"><b>Shift lead</b>On my way. Hold the cell.</div>
-        </div>
-
-        <article class="chap card" data-c="5">
-          <p class="chap-idx"><b>05</b> LINK · Live today</p>
-          <h2>The expert is in India. <em>The fault is at sea.</em></h2>
-          <p>
-            A ship's engineer opens a call from the engine room. The expert joins on a desktop and draws directly
-            on the 3D twin of that room: where to walk, which valve, what to check. The engineer follows on a phone.
-          </p>
-          <ul class="chips"><li>Phone + desktop</li><li>3D annotations on call</li><li>Works on low bandwidth</li></ul>
-        </article>
-        <div class="chap call" data-c="5">
-          <div class="call-tile expert">
-            <span class="avatar">RK</span>
-            <span><b>Expert · Pune, IN</b>drawing on twin…</span>
-          </div>
-          <div class="call-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="call-tile field">
-            <span class="avatar alt">JM</span>
-            <span><b>Engineer · MV Coral</b>Arabian Sea · 2G link</span>
-          </div>
-          <div class="call-step"><span>Step 2 / 3</span>Close V-14, a quarter turn clockwise</div>
-        </div>
-
-        <article class="chap card" data-c="6">
-          <p class="chap-idx"><b>06</b> FORM · Simulate</p>
-          <h2>Humanoids learn the job <em>in the twin first.</em></h2>
-          <p>
-            Because the twin is your real floor, robots can rehearse day-to-day tasks inside it: thousands of
-            parallel runs of picking, carrying and loading. They fail there, safely, until they stop failing.
-          </p>
-          <ul class="chips"><li>Sim-to-real on your layout</li><li>Parallel episodes</li><li>Task policy training</li></ul>
-        </article>
-        <div class="chap hud" data-c="6">
-          <div><span>Episodes</span><b id="hudEp">12,480</b></div>
-          <div><span>Success</span><b id="hudSr">97.4%</b></div>
-          <div><span>Task</span><b>Tote → Line 1</b></div>
-        </div>
-
-        <article class="chap card" data-c="7">
-          <p class="chap-idx"><b>07</b> FORM · Deploy</p>
-          <h2>Then they <em>step onto the floor.</em></h2>
-          <p>
-            The trained policy goes into a real humanoid on the same layout it practised on. The twin keeps watching
-            and keeps learning from every shift.
-          </p>
-          <ul class="chips"><li>Same map, sim &amp; real</li><li>Supervised by EYE</li><li>Continuous retraining</li></ul>
-        </article>
-
-        <article class="chap card" data-c="8">
-          <p class="chap-idx"><b>08</b> PACK · Patrol</p>
-          <h2>Robot dogs <em>walk the night.</em></h2>
-          <p>
-            Quadrupeds patrol perimeters, tank farms and corridors no one should walk alone at 3 a.m. Their cameras
-            join EYE, and their routes live in the twin.
-          </p>
-          <ul class="chips"><li>Autonomous patrol</li><li>Thermal + visual</li><li>Mobile eyes for EYE</li></ul>
-        </article>
-
-        <article class="chap card" data-c="9">
-          <p class="chap-idx"><b>∞</b> The destination</p>
-          <h2>Lights out. <em>Still running.</em></h2>
-          <p>
-            One system that sees, decides and acts across every angle of the plant. Industries set up from day one to
-            run without a human on the floor. That's what we're building.
-          </p>
-          <a href="#roadmap" class="link-arrow">See the roadmap →</a>
+          <a href="#contact" class="link-arrow">Talk to us →</a>
         </article>
 
         <nav class="rail" id="rail" aria-label="Story chapters">
-          <button data-c="0"><span>Overview</span></button>
-          <button data-c="1"><span>Capture</span></button>
-          <button data-c="2"><span>Fuse</span></button>
-          <button data-c="3"><span>Calibrate</span></button>
-          <button data-c="4"><span>EYE</span></button>
-          <button data-c="5"><span>LINK</span></button>
-          <button data-c="6"><span>Simulate</span></button>
-          <button data-c="7"><span>Deploy</span></button>
-          <button data-c="8"><span>Patrol</span></button>
-          <button data-c="9"><span>Lights-out</span></button>
+          <button data-c="0"><span>Pixecore</span></button>
+          <button data-c="1"><span>Who we are</span></button>
+          <button data-c="2"><span>What we do</span></button>
+          <button data-c="3"><span>Your plant</span></button>
         </nav>
         <div class="progress"><i id="progressBar"></i></div>
       </div>
@@ -203,14 +142,13 @@
 
     <!-- ============ MANIFESTO ============ -->
     <section class="manifesto" id="manifesto">
-      <div class="sec-photo" aria-hidden="true"><img src="https://images.unsplash.com/photo-1614213951697-a45781262acf?w=1800&q=78&auto=format&fit=crop" alt="" loading="lazy" decoding="async" /></div>
+      <div class="sec-photo" aria-hidden="true"><img src="https://images.unsplash.com/photo-1588011930968-eadac80e6a5a?w=1800&q=78&auto=format&fit=crop" alt="" loading="lazy" decoding="async" /></div>
       <div class="manifesto-pin">
         <span class="pill dark"><i class="pill-dot"></i>Why Pixecore</span>
         <p class="reveal-text" id="revealText">
-          Every system in the office got a brain. The plant floor still runs on people walking rounds, radios
-          crackling, and one person who remembers where the valve is. We're giving the floor
-          <mark>eyes</mark>, <mark>a memory of its own shape</mark> and <mark>a body</mark>, until it can see, decide
-          and fix itself.
+          Every plant has its own hard problem. A blind corner no camera is watching. An expert three flights away. A fix
+          that lives in one person's head. We start with <mark>the problem</mark>, not the product. Then we build around
+          <mark>your people</mark> and <mark>your equipment</mark>, and stay until it works on the floor.
         </p>
       </div>
     </section>
@@ -218,9 +156,9 @@
     <!-- ============ PRODUCTS ============ -->
     <section class="products" id="products">
       <div class="sec-head">
-        <span class="pill"><i class="pill-dot"></i>Live today</span>
-        <h2>Two products on the floor <em>right now.</em></h2>
-        <p>Both run on the same twin, so everything EYE sees, LINK can point at.</p>
+        <span class="pill"><i class="pill-dot"></i>Ready to pilot</span>
+        <h2>Two products you can <em>try on your floor.</em></h2>
+        <p>EYE and LINK are the first two in the family. Both work with the equipment you already own.</p>
       </div>
 
       <!-- EYE -->
@@ -229,32 +167,29 @@
           <p class="product-tag">EYE <span>Vision command</span></p>
           <h3>Every camera. <em>One brain.</em></h3>
           <p>
-            A single dashboard that tracks people, robots, vehicles and machines across every camera in the
-            facility. AI agents watch every feed at once, talk to each other and to your team, and take care of
-            everything visual: alerts, escalation and the fix.
+            EYE turns the cameras you already own into a second pair of eyes on every shift. It tells you what matters,
+            and where, while there is still time to act.
           </p>
           <ul class="ticks">
-            <li>Multi-camera tracking with persistent identities</li>
-            <li>PPE, zone intrusion, spills, smoke, line stoppage</li>
-            <li>Agents that message, escalate and trigger actions</li>
-            <li>Every event pinned to its spot on the 3D twin</li>
+            <li>Works with your existing cameras</li>
+            <li>People, PPE and hot zones</li>
+            <li>Alerts that show you where to go</li>
+            <li>On-premise option, so video can stay in your plant</li>
           </ul>
-          <figure class="photo-card"><img src="https://images.unsplash.com/photo-1528312635006-8ea0bc49ec63?w=900&q=78&auto=format&fit=crop" alt="Dome security camera mounted on a post" loading="lazy" decoding="async" /><figcaption><span>CAM-04 · Yard</span><span class="live"><i></i>Tracked</span></figcaption></figure>
+          <figure class="photo-card"><img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=1200&amp;q=78&amp;auto=format&amp;fit=crop" alt="A wall of security cameras" loading="lazy" decoding="async" /><figcaption><span>Existing IP cameras</span><span class="live"><i></i>No new hardware</span></figcaption></figure>
         </div>
         <div class="eye-frame" id="eyeFrame">
           <div class="frame-bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="frame-title">EYE · Plant 01 · Live</span>
-            <span class="frame-live"><i></i>6 cams · 11 tracks</span>
+            <span class="frame-title">EYE · Process floor</span>
+            <span class="frame-live"><i></i>Concept</span>
           </div>
           <div class="eye-body">
             <div class="eye-grid" id="eyeGrid">
-              <canvas id="eyeCanvas"></canvas>
-              <canvas id="eyeOverlay"></canvas>
-              <div class="eye-labels" id="eyeLabels"></div>
+              <img src="assets/product/cameras.webp" alt="Concept screen: a rotary feeder with live readings and two camera feeds open beside it" loading="lazy" decoding="async" />
             </div>
             <aside class="eye-feed">
-              <p class="eye-feed-head">Agent channel</p>
+              <p class="eye-feed-head">Event log · example</p>
               <div class="eye-feed-list" id="eyeFeed"></div>
             </aside>
           </div>
@@ -267,79 +202,41 @@
           <p class="product-tag">LINK <span>Remote 3D assist</span></p>
           <h3>Fly the knowledge, <em>not the expert.</em></h3>
           <p>
-            We build a 3D twin of your mechanical room. When something breaks, the engineer on site calls from a
-            phone and the expert joins from anywhere. The expert annotates the 3D room live, guiding them from one
-            location to the next until the fix is done.
+            Your best specialist stands beside every technician, without leaving their desk. Both see the same machine and
+            agree the next safe step.
           </p>
           <ul class="ticks">
-            <li>Phone for the field, desktop for the expert</li>
-            <li>Draw paths, pins and notes on the 3D room</li>
-            <li>Ships, offshore rigs, remote plants, night shifts</li>
-            <li>Every session saved as a reusable procedure</li>
+            <li>Phone or tablet on site, nothing special to buy</li>
+            <li>Both sides see the same equipment</li>
+            <li>Remote plants, night shifts, vessels</li>
+            <li>Know-how stays when people leave</li>
           </ul>
-          <figure class="photo-card"><img src="https://images.unsplash.com/photo-1759272548449-7b689a81c8fb?w=900&q=78&auto=format&fit=crop" alt="Two crew members in hard hats talking beside shipping containers" loading="lazy" decoding="async" /><figcaption><span>On site · Port crew</span><span class="live"><i></i>Expert on call</span></figcaption></figure>
+          <figure class="photo-card"><img src="assets/product/photo-link.webp" alt="Technician at a row of drive panels" loading="lazy" decoding="async" /><figcaption><span>On site, any shift</span><span class="live"><i></i>Expert within reach</span></figcaption></figure>
         </div>
         <div class="link-stage">
           <div class="desk">
             <div class="frame-bar">
               <span class="dots"><i></i><i></i><i></i></span>
-              <span class="frame-title">LINK · MV Coral · Engine room twin</span>
-              <span class="frame-live red"><i></i>On call 04:12</span>
+              <span class="frame-title">LINK · Drive room</span>
+              <span class="frame-live red"><i></i>Concept</span>
             </div>
-            <svg class="iso" viewBox="0 0 560 340" aria-label="Isometric engine room with annotated path">
-              <defs>
-                <pattern id="isoGrid" width="28" height="16" patternUnits="userSpaceOnUse">
-                  <path d="M0 8 L14 0 L28 8 L14 16 Z" fill="none" stroke="currentColor" stroke-opacity=".08" />
-                </pattern>
-              </defs>
-              <path d="M280 40 L520 170 L280 300 L40 170 Z" fill="url(#isoGrid)" stroke="currentColor" stroke-opacity=".25" />
-              <path d="M40 170 L280 40 L280 -10 L40 120 Z" class="iso-wall" />
-              <path d="M280 40 L520 170 L520 120 L280 -10 Z" class="iso-wall b" />
-              <!-- generator -->
-              <g class="iso-box" transform="translate(200 120)">
-                <path d="M0 40 L70 0 L130 34 L60 74 Z" class="t" />
-                <path d="M0 40 L60 74 L60 114 L0 80 Z" class="l" />
-                <path d="M60 74 L130 34 L130 74 L60 114 Z" class="r" />
-              </g>
-              <!-- pump -->
-              <g class="iso-box" transform="translate(360 170)">
-                <path d="M0 18 L30 0 L60 18 L30 36 Z" class="t" />
-                <path d="M0 18 L30 36 L30 62 L0 44 Z" class="l" />
-                <path d="M30 36 L60 18 L60 44 L30 62 Z" class="r" />
-              </g>
-              <!-- panel -->
-              <g class="iso-box" transform="translate(96 108)">
-                <path d="M0 12 L22 0 L36 8 L14 20 Z" class="t" />
-                <path d="M0 12 L14 20 L14 80 L0 72 Z" class="l" />
-                <path d="M14 20 L36 8 L36 68 L14 80 Z" class="r" />
-              </g>
-              <!-- valve -->
-              <ellipse cx="330" cy="236" rx="12" ry="7" class="valve" />
-              <!-- path -->
-              <path id="isoPath" d="M150 250 L118 200 L190 214 L300 262 L330 236 L388 214" class="iso-path" />
-              <g class="pin" style="--d: 0s" transform="translate(118 200)"><circle r="11" /><text y="4">1</text></g>
-              <g class="pin" style="--d: 1.2s" transform="translate(330 236)"><circle r="11" /><text y="4">2</text></g>
-              <g class="pin" style="--d: 2.4s" transform="translate(388 214)"><circle r="11" /><text y="4">3</text></g>
-              <g class="iso-person" transform="translate(150 250)"><circle r="6" /><circle r="14" class="ring" /></g>
-            </svg>
+            <img class="desk-shot" src="assets/product/cabinet.webp" alt="Concept screen: drive readings and a locked-out isolator marked on the panels they belong to" loading="lazy" decoding="async" />
             <div class="desk-notes">
-              <span><b>1</b>Isolate breaker CB-3</span>
-              <span class="on"><b>2</b>Close V-14 · ¼ turn</span>
-              <span><b>3</b>Inspect P-2 seal</span>
+              <span><b>1</b>Isolate the feed pump</span>
+              <span class="on"><b>2</b>Check the lock</span>
+              <span><b>3</b>Test for zero energy</span>
             </div>
-            <div class="pip"><span class="avatar alt">JM</span></div>
           </div>
           <div class="phone">
             <div class="phone-notch"></div>
             <div class="phone-screen">
               <div class="phone-cam">
-                <div class="ar-target"><i></i></div>
-                <div class="ar-arrows"><i></i><i></i><i></i></div>
+                <img src="assets/product/lock.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="phone-step">
-                <span>Step 2 of 3 · from RK</span>
-                <b>Close V-14</b>
-                Quarter turn clockwise. It's 3 m ahead on your right.
+                <span>Step 2 of 3 · Check</span>
+                <b>Check the lock</b>
+                Red padlock on the feed pump isolator. Confirm the tag, then test.
               </div>
               <div class="phone-ctrl"><i></i><i class="end"></i><i></i></div>
             </div>
@@ -354,38 +251,23 @@
       <div class="stack-sticky">
         <div class="sec-head left">
           <span class="pill dark"><i class="pill-dot"></i>The stack</span>
-          <h2>One world model. <em>Five layers.</em></h2>
-          <p>Each layer runs on the one below. Start with eyes; end with a floor that runs itself.</p>
+          <h2>One foundation. <em>Five layers.</em></h2>
+          <p>Every solution shares the same base. Take the layer you need today and add the rest when it has proved itself.</p>
           <ol class="layer-list" id="layerList">
-            <li data-l="4"><b>L5</b><span>Embodiment</span><small>Humanoids · robot dogs · AR/VR</small></li>
-            <li data-l="3"><b>L4</b><span>Agents</span><small>Reason, communicate, act, fix</small></li>
-            <li data-l="2"><b>L3</b><span>Perception</span><small>Multi-camera tracking, calibrated to 3D</small></li>
-            <li data-l="1"><b>L2</b><span>Digital twin</span><small>Live 3D replica + fused machine data</small></li>
+            <li data-l="4"><b>L5</b><span>Guided work</span><small>The next safe step</small></li>
+            <li data-l="3"><b>L4</b><span>Insights</span><small>What needs attention, and why</small></li>
+            <li data-l="2"><b>L3</b><span>Perception</span><small>Camera AI on your existing feeds</small></li>
+            <li data-l="1"><b>L2</b><span>Digital twin</span><small>One live 3D view of your plant</small></li>
             <li data-l="0"><b>L1</b><span>Physical floor</span><small>Machines, cameras, sensors, people</small></li>
           </ol>
         </div>
         <div class="plates-wrap">
           <div class="plates" id="plates">
-            <div class="plate p0" style="--i: 0">
-              <svg viewBox="0 0 200 200"><g class="pl-boxes"><rect x="20" y="24" width="50" height="34" /><rect x="86" y="24" width="38" height="58" /><rect x="140" y="24" width="40" height="40" /><rect x="20" y="78" width="104" height="16" /><rect x="20" y="118" width="36" height="58" /><rect x="72" y="118" width="52" height="58" /><circle cx="160" cy="146" r="22" /></g></svg>
-              <span>Physical floor</span>
-            </div>
-            <div class="plate p1" style="--i: 1">
-              <svg viewBox="0 0 200 200"><g class="pl-wire"><rect x="20" y="24" width="50" height="34" /><rect x="86" y="24" width="38" height="58" /><rect x="140" y="24" width="40" height="40" /><rect x="20" y="78" width="104" height="16" /><rect x="20" y="118" width="36" height="58" /><rect x="72" y="118" width="52" height="58" /><circle cx="160" cy="146" r="22" /></g><g class="pl-data"><circle cx="45" cy="41" r="3" /><circle cx="105" cy="53" r="3" /><circle cx="160" cy="44" r="3" /><circle cx="160" cy="146" r="3" /></g></svg>
-              <span>Digital twin</span>
-            </div>
-            <div class="plate p2" style="--i: 2">
-              <svg viewBox="0 0 200 200"><g class="pl-cones"><path d="M10 10 L70 60 L40 80 Z" /><path d="M190 10 L130 70 L160 90 Z" /><path d="M10 190 L60 120 L80 150 Z" /><path d="M190 190 L120 140 L140 120 Z" /></g><g class="pl-tracks"><circle cx="100" cy="100" r="4" /><circle cx="70" cy="130" r="4" /><circle cx="130" cy="70" r="4" /><path d="M60 150 Q80 120 100 100 T140 60" /></g></svg>
-              <span>Perception</span>
-            </div>
-            <div class="plate p3" style="--i: 3">
-              <svg viewBox="0 0 200 200"><g class="pl-net"><path d="M50 50 L100 100 L150 50 M100 100 L50 150 M100 100 L150 150 M50 50 L50 150 M150 50 L150 150" /><circle cx="50" cy="50" r="8" /><circle cx="150" cy="50" r="8" /><circle cx="100" cy="100" r="12" class="core" /><circle cx="50" cy="150" r="8" /><circle cx="150" cy="150" r="8" /></g></svg>
-              <span>Agents</span>
-            </div>
-            <div class="plate p4" style="--i: 4">
-              <svg viewBox="0 0 200 200"><g class="pl-bots"><rect x="52" y="40" width="22" height="22" rx="4" /><rect x="48" y="66" width="30" height="40" rx="4" /><rect x="50" y="110" width="10" height="40" rx="3" /><rect x="66" y="110" width="10" height="40" rx="3" /><rect x="112" y="118" width="56" height="20" rx="5" /><rect x="164" y="110" width="16" height="14" rx="3" /><path d="M118 138 L114 160 M128 138 L130 160 M152 138 L148 160 M162 138 L166 160" /></g></svg>
-              <span>Embodiment</span>
-            </div>
+            <div class="plate p0" style="--i: 0"><img src="https://images.unsplash.com/photo-1647427060118-4911c9821b82?w=900&amp;q=78&amp;auto=format&amp;fit=crop" alt="" loading="lazy" decoding="async" /><span>Physical floor</span></div>
+            <div class="plate p1" style="--i: 1"><img src="https://images.unsplash.com/photo-1513257805917-a0da1146eb15?w=900&amp;q=78&amp;auto=format&amp;fit=crop" alt="" loading="lazy" decoding="async" /><span>Digital twin</span></div>
+            <div class="plate p2" style="--i: 2"><img src="assets/product/cameras.webp" alt="" loading="lazy" decoding="async" /><span>Perception</span></div>
+            <div class="plate p3" style="--i: 3"><img src="assets/product/view-find.webp" alt="" loading="lazy" decoding="async" /><span>Insights</span></div>
+            <div class="plate p4" style="--i: 4"><img src="assets/product/view-fix.webp" alt="" loading="lazy" decoding="async" /><span>Guided work</span></div>
           </div>
         </div>
       </div>
@@ -394,55 +276,53 @@
     <!-- ============ ROADMAP ============ -->
     <section class="roadmap" id="roadmap">
       <div class="sec-head">
-        <span class="pill"><i class="pill-dot"></i>The autonomy ladder</span>
+        <span class="pill"><i class="pill-dot"></i>Roadmap</span>
         <h2>From watching the floor <em>to running it.</em></h2>
-        <p>Every step stands on the one before it, on the same twin and the same data.</p>
+        <p>What you can pilot now, what we are building, and what is still research. Labelled as such.</p>
       </div>
       <div class="ladder" id="ladder">
-        <div class="rung" style="--h: 30%; --img: url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=78&auto=format&fit=crop')">
-          <span class="status live">Live</span>
+        <div class="rung" style="--h: 30%; --img: url('https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=600&amp;q=78&amp;auto=format&amp;fit=crop')">
+          <span class="status live">Pilot-ready</span>
           <div class="bar"><b>EYE</b></div>
           <h4>See everything</h4>
-          <p>Multi-camera vision and AI agents handle everything visual.</p>
+          <p>Camera AI for safety, counting and restricted zones.</p>
         </div>
-        <div class="rung" style="--h: 42%; --img: url('https://images.unsplash.com/photo-1669101602104-bfa264a17cce?w=600&q=78&auto=format&fit=crop')">
-          <span class="status live">Live</span>
+        <div class="rung" style="--h: 42%; --img: url('assets/product/rung-link.webp')">
+          <span class="status live">Pilot-ready</span>
           <div class="bar"><b>LINK</b></div>
           <h4>Reach anywhere</h4>
-          <p>Remote experts guide on-site crews on the 3D room.</p>
+          <p>Remote experts guide the crew inside a 3D scan.</p>
         </div>
-        <div class="rung" style="--h: 56%; --img: url('https://images.unsplash.com/photo-1655936073069-07b2c9dc2db6?w=600&q=78&auto=format&fit=crop')">
-          <span class="status pilot">Piloting</span>
+        <div class="rung" style="--h: 56%; --img: url('https://images.unsplash.com/photo-1513257805917-a0da1146eb15?w=600&amp;q=78&amp;auto=format&amp;fit=crop')">
+          <span class="status live">Pilot-ready</span>
           <div class="bar"><b>TWIN</b></div>
           <h4>Know its shape</h4>
-          <p>Full plant twin fused with live machines and calibrated cameras.</p>
+          <p>Your rooms in photo-real 3D, with readings in place.</p>
         </div>
-        <div class="rung" style="--h: 70%; --img: url('https://images.unsplash.com/photo-1674544362969-a4269ef0ea69?w=600&q=78&auto=format&fit=crop')">
-          <span class="status sim">In simulation</span>
-          <div class="bar"><b>FORM</b></div>
-          <h4>Hands on the work</h4>
-          <p>Humanoids trained in the twin, then deployed to the real floor.</p>
+        <div class="rung" style="--h: 70%; --img: url('assets/product/lock.webp')">
+          <span class="status pilot">Prototype</span>
+          <div class="bar"><b>GUIDE</b></div>
+          <h4>Do it right</h4>
+          <p>The right steps, in the right order.</p>
         </div>
         <div class="rung" style="--h: 82%; --img: url('https://images.unsplash.com/photo-1696258686286-1191184126aa?w=600&q=78&auto=format&fit=crop')">
-          <span class="status next">Next</span>
-          <div class="bar"><b>PACK</b></div>
-          <h4>Legs on patrol</h4>
-          <p>Robot dogs handling surveillance and inspection rounds.</p>
+          <span class="status next">Research</span>
+          <div class="bar"><b>ROUNDS</b></div>
+          <h4>Inspect remotely</h4>
+          <p>Robot-assisted inspection where people should not go.</p>
         </div>
         <div class="rung final" style="--h: 100%; --img: url('https://images.unsplash.com/photo-1717386255767-52643970d483?w=600&q=78&auto=format&fit=crop')">
           <span class="status horizon">The goal</span>
           <div class="bar"><b>∞</b></div>
-          <h4>Lights-out industry</h4>
-          <p>Plants that need no human to run: 360° autonomous.</p>
+          <h4>Proven autonomy</h4>
+          <p>Routine work runs itself once it has earned the trust.</p>
         </div>
       </div>
       <div class="branch">
-        <div class="branch-icon">
-          <svg viewBox="0 0 48 48"><path d="M6 18c0-3 2-5 5-5h26c3 0 5 2 5 5v10c0 3-2 5-5 5h-7l-3-4h-6l-3 4h-7c-3 0-5-2-5-5z" fill="none" stroke="currentColor" stroke-width="2.4" /><circle cx="16" cy="23" r="3" fill="currentColor" /><circle cx="32" cy="23" r="3" fill="currentColor" /></svg>
-        </div>
+        <div class="branch-icon photo"><img src="assets/product/photo-link.webp" alt="" loading="lazy" decoding="async" /></div>
         <div>
-          <p class="product-tag sm">AETHER <span>AR / VR · Horizon</span></p>
-          <p>Step inside the twin. Walk a plant from a headset, see live data floating on real machines through AR glasses, and train crews in rooms they've never visited.</p>
+          <p class="product-tag sm">NOW BUILDING <span>For heavy industry</span></p>
+          <p>A live workspace for demanding process lines, so the night shift stops hunting and starts fixing. It is one of several projects in the works, and we are showing it privately for now. <a class="link-inline" href="#contact">Ask for a preview →</a></p>
         </div>
       </div>
     </section>
@@ -460,35 +340,41 @@
         <img src="https://images.unsplash.com/photo-1509390673020-a5b2450e33f1?w=1100&q=80&auto=format&fit=crop" alt="Electrical substation silhouetted at dusk" loading="lazy" decoding="async" />
         <img src="https://images.unsplash.com/photo-1588011930968-eadac80e6a5a?w=1100&q=80&auto=format&fit=crop" alt="Refinery towers lit up at night" loading="lazy" decoding="async" />
         <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=1100&q=80&auto=format&fit=crop" alt="Warehouse racking stacked with cartons" loading="lazy" decoding="async" />
-        <img src="https://images.unsplash.com/photo-1586161148512-64a1b3dac527?w=1100&q=80&auto=format&fit=crop" alt="Haul truck in a lit underground mine tunnel" loading="lazy" decoding="async" />
-        <figcaption><span id="indCap">01 · Manufacturing</span><span class="live"><i></i>Twin ready</span></figcaption>
+        <img src="assets/product/plant.webp" alt="Rotary kiln and preheater tower at a cement plant" loading="lazy" decoding="async" />
+        <figcaption><span id="indCap">01 · Manufacturing</span><span class="live"><i></i>Illustration</span></figcaption>
       </figure>
       <div class="ind-list">
         <details class="ind" open>
-          <summary><span class="n">01.</span><span class="t">Manufacturing</span><span class="d">Lines, cells and bays that see their own faults.</span><i>+</i></summary>
-          <p>Robot cells, CNC rows and assembly lines with one twin. EYE catches the person in the envelope and the line stoppage; FORM humanoids take the repetitive tote runs.</p>
+          <summary><span class="n">01.</span><span class="t">Manufacturing</span><span class="d">Safer bays and faster fault-finding.</span><i>+</i></summary>
+          <p>PPE and zone checks around forklifts and machines, product counts on conveyors, and maintenance steps shown on a scan of your own panels.</p>
         </details>
         <details class="ind">
           <summary><span class="n">02.</span><span class="t">Marine &amp; offshore</span><span class="d">The expert is never more than a call away.</span><i>+</i></summary>
-          <p>Engine rooms and rigs rebuilt in 3D. LINK lets shore-side specialists walk the crew to the fault, even over a satellite link.</p>
+          <p>Machinery spaces scanned in 3D, so a shore-side specialist can point the crew to the right part without travelling.</p>
         </details>
         <details class="ind">
-          <summary><span class="n">03.</span><span class="t">Energy &amp; utilities</span><span class="d">Substations and halls watched around the clock.</span><i>+</i></summary>
-          <p>Thermal and visual anomalies on the exact asset, PACK quadrupeds on night rounds, and one live picture for the control centre.</p>
+          <summary><span class="n">03.</span><span class="t">Energy &amp; utilities</span><span class="d">Panel rooms your team can read from anywhere.</span><i>+</i></summary>
+          <p>Voltage, current, power factor and energy cost on each panel, so problems show up before the trip.</p>
         </details>
         <details class="ind">
-          <summary><span class="n">04.</span><span class="t">Oil &amp; gas</span><span class="d">Fewer people in the most dangerous rooms.</span><i>+</i></summary>
-          <p>Leak, smoke and intrusion detection across tank farms and pipe racks, plus remote assist for the rare hands-on job.</p>
+          <summary><span class="n">04.</span><span class="t">Oil &amp; gas</span><span class="d">Fewer trips into hazardous areas.</span><i>+</i></summary>
+          <p>Restricted-zone and PPE monitoring on existing cameras, plus remote guidance for the jobs that still need hands on site.</p>
         </details>
         <details class="ind">
-          <summary><span class="n">05.</span><span class="t">Warehousing &amp; logistics</span><span class="d">Every pallet, forklift and person: one map.</span><i>+</i></summary>
-          <p>Multi-camera tracking of vehicles and people with near-miss detection. Humanoids rehearse picking in the twin before touching real stock.</p>
+          <summary><span class="n">05.</span><span class="t">Warehousing &amp; logistics</span><span class="d">Dock, conveyor and gate, counted and watched.</span><i>+</i></summary>
+          <p>Box counts on conveyors, people in and out at the gate, and alerts when someone walks into a forklift lane.</p>
         </details>
         <details class="ind">
-          <summary><span class="n">06.</span><span class="t">Mining &amp; heavy process</span><span class="d">Remote, harsh, and better run by machines.</span><i>+</i></summary>
-          <p>Conveyors, crushers and kilns monitored as 3D assets, with autonomous inspection where humans shouldn't be.</p>
+          <summary><span class="n">06.</span><span class="t">Cement, steel &amp; mining</span><span class="d">Heavy process, where every stop is expensive.</span><i>+</i></summary>
+          <p>Drives, furnaces, mills and electrical rooms in one view, so the night shift finds the cause before it starts climbing.</p>
         </details>
       </div>
+      </div>
+      <div class="branch">
+        <div>
+          <p class="product-tag sm">WHERE WE COME FROM <span>Experience on real floors</span></p>
+          <p>Pixecore is working with a major Indian steel producer. Before Pixecore, our founding engineer built industrial solutions in earlier roles for beverage bottling, automotive safety, electrical connectors, steel and tunnel infrastructure. We don't name clients without their permission. Ask us and we'll walk you through what we can share.</p>
+        </div>
       </div>
     </section>
 
@@ -500,46 +386,39 @@
       <div class="cta-grid">
         <div>
           <span class="pill dark"><i class="pill-dot"></i>Pilot program</span>
-          <h2>Bring us your <em>hardest floor.</em></h2>
+          <h2>Bring us your <em>hardest problem.</em></h2>
           <p>
-            We're onboarding a small number of plants, vessels and facilities for EYE and LINK pilots, and early
-            partners for humanoid training in the twin.
+            Tell us what you make and what gets in the way. We'll suggest one small place to start, and measure it before
+            and after.
           </p>
+          <p class="cta-mail"><a href="mailto:info@pixecoreai.com">info@pixecoreai.com</a></p>
         </div>
         <form class="cta-form" id="ctaForm">
           <label><span>Name</span><input required name="name" autocomplete="name" /></label>
           <label><span>Work email</span><input required type="email" name="email" autocomplete="email" /></label>
           <label><span>Company &amp; site</span><input name="company" placeholder="e.g. Plant 2, Pune" /></label>
           <label>
-            <span>What should run itself first?</span>
+            <span>Where should we start?</span>
             <select name="interest">
-              <option>EYE: multi-camera vision &amp; agents</option>
-              <option>LINK: remote 3D assist</option>
-              <option>TWIN: full plant digital twin</option>
-              <option>FORM: humanoid training</option>
-              <option>PACK: robot dog patrol</option>
+              <option>Not sure yet: help me choose</option>
+              <option>EYE: camera AI for safety and counting</option>
+              <option>LINK: remote expert support</option>
+              <option>TWIN: 3D scan with live readings</option>
+              <option>GUIDE: guided maintenance and lock-out</option>
+              <option>Heavy industry preview</option>
             </select>
           </label>
           <button type="submit">Request a pilot <span>↗</span></button>
+          <p class="form-note" id="formNote" role="status">Opens an email to us with your details filled in.</p>
         </form>
       </div>
       <footer class="foot">
-        <img src="image.png" alt="Pixecore" />
-        <span>© <span id="year"></span> Pixecore · Physical AI for autonomous industry</span>
-        <span class="foot-links"><a href="#story">Platform</a><a href="#products">Products</a><a href="#roadmap">Roadmap</a></span>
+        <img src="assets/logo-full-white.png" alt="Pixecore. Vision. Intelligence. Impact." />
+        <span>© <span id="year"></span> Pixecore · Product screens are concepts and prototypes with sample data. Plant photos are stock or AI-generated illustrations.</span>
+        <span class="foot-links"><a href="#story" data-go="1">About us</a><a href="#products">Products</a><a href="#roadmap">Roadmap</a></span>
       </footer>
     </section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/math/SimplexNoise.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/SSAOShader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/SSAOPass.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-    <script src="home.js?v=13"></script>
+    <script src="home.js?v=22"></script>
   </body>
 </html>
